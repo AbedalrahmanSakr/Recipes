@@ -24,9 +24,9 @@ class ShowUser(BaseModel):
        orm_mode = True
 
 class ShowRecipie(BaseModel):
-   title:str
-   body:str
-   creator : ShowUser
+   name:str
+   description:str
+   user_id : int
    class config():
        orm_mode = True
 

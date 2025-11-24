@@ -24,13 +24,12 @@ def destroy(id:int, db: Session):
     db.commit()
     return 'done'
 
-def update(id:int, request, db: Session):
+def update(id:int, request: schemas.RecipieBase, db: Session):
     recipie = db.query(models.Recipie).filter(models.Recipie.id == id)
     if not recipie.first():
         raise HTTPException (status_code = status.HTTP_404_NOT_FOUND, detail = f"recipie with the id {id} is not availble")
-    recipie.update(request,synchronize_session=False)
+    recipie.update(request.dict(), synchronize_session= False)
     db.commit()
-    db.refresh(recipie)
     return recipie.first()
 
 def show(id : int, db: Session):
